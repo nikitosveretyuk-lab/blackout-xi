@@ -1,176 +1,289 @@
 
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>BLACKOUT XI | Official Club</title>
-.club-logo {
-  width: 220px;
-  height: 220px;
-  object-fit: contain;
-  display: block;
-  margin-bottom: 30px;
-  filter: drop-shadow(0 0 18px rgba(155,32,213,0.35));
-}
-  <style>
+
+<style>
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
+
+:root {
+  --gold: #e8b942;
+  --purple: #a020e0;
+  --cyan: #12d9ed;
+  --bg: #080811;
+  --panel: #11111d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: #080808;
+  background: var(--bg);
   color: #fff;
   font-family: Arial, sans-serif;
+  overflow-x: hidden;
 }
+
 header {
-  padding: 22px 7%;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(5,5,12,0.94);
+  border-bottom: 1px solid #80652f;
+  padding: 20px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #292929;
 }
+
 .logo {
-  color: #d6ae55;
-  font-size: 24px;
+  color: var(--gold);
+  font-size: 25px;
   font-weight: 900;
   letter-spacing: 2px;
 }
+
 nav a {
   color: #ddd;
   text-decoration: none;
-  margin-left: 20px;
-  font-size: 13px;
+  margin-left: 25px;
+  font-size: 14px;
+  transition: .3s;
 }
+
+nav a:hover {
+  color: var(--cyan);
+}
+
 .hero {
-  min-height: 490px;
+  min-height: 680px;
+  padding: 55px 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 50px 20px;
-  background: radial-gradient(ellipse, #302719 0%, #111 48%, #080808 80%);
+  position: relative;
+  background:
+    radial-gradient(ellipse at 25% 45%,
+    rgba(145,20,220,.25), transparent 42%),
+    radial-gradient(ellipse at 75% 45%,
+    rgba(0,200,230,.22), transparent 42%),
+    linear-gradient(180deg,#090912,#050509);
+  border-bottom: 2px solid var(--gold);
 }
-.emblem {
-  width: 110px;
-  height: 110px;
-  border: 3px solid #d6ae55;
-  transform: rotate(45deg);
-  display: grid;
-  place-items: center;
-  margin-bottom: 45px;
+
+.club-logo {
+  width: min(390px, 85vw);
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 0 25px rgba(130,30,220,.45));
+  margin-bottom: 10px;
 }
-.emblem span {
-  transform: rotate(-45deg);
-  color: #d6ae55;
-  font-size: 34px;
-  font-weight: 900;
-}
+
 .hero h1 {
-  font-size: clamp(38px, 8vw, 75px);
+  font-size: clamp(42px,8vw,85px);
+  font-weight: 900;
+  font-style: italic;
   letter-spacing: 5px;
-  color: #d6ae55;
+  color: var(--gold);
+  text-shadow: 0 0 25px rgba(232,185,66,.2);
 }
-.hero p {
+
+.hero-subtitle {
   margin-top: 15px;
-  color: #aaa;
-  letter-spacing: 3px;
+  color: #ddd;
+  letter-spacing: 5px;
+  font-size: 15px;
 }
+
 .button {
   display: inline-block;
-  margin-top: 30px;
-  padding: 14px 28px;
-  background: #d6ae55;
-  color: #080808;
+  margin-top: 35px;
+  padding: 15px 35px;
+  background: linear-gradient(120deg,#a77a1c,#f3d16b,#a77a1c);
+  color: #090909;
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 900;
+  letter-spacing: 1px;
+  clip-path: polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%);
+  transition: .3s;
 }
+
+.button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px var(--gold);
+}
+
 section {
-  padding: 65px 8%;
+  padding: 85px 8%;
+  position: relative;
 }
+
 .section-title {
-  color: #d6ae55;
-  font-size: 30px;
-  margin-bottom: 30px;
+  color: var(--gold);
+  font-size: clamp(27px,4vw,40px);
+  font-weight: 900;
+  font-style: italic;
   text-align: center;
+  margin-bottom: 35px;
+  letter-spacing: 2px;
 }
+
 .about {
   text-align: center;
-  color: #aaa;
-  line-height: 1.8;
-  max-width: 650px;
+  max-width: 750px;
   margin: auto;
+  color: #ccc;
+  line-height: 1.9;
+  font-size: 17px;
 }
+
 .squad {
-  background: #101010;
+  background:
+    radial-gradient(ellipse at center,
+    rgba(120,25,180,.12),transparent 65%),
+    #0c0c16;
+  border-top: 1px solid #292038;
+  border-bottom: 1px solid #292038;
 }
+
 .player {
-  max-width: 350px;
+  max-width: 550px;
   margin: auto;
-  padding: 30px;
-  text-align: center;
-  background: #191919;
-  border: 1px solid #80652f;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  background: linear-gradient(135deg,#171724,#090910);
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 25px rgba(150,90,20,.12);
+  position: relative;
 }
+
 .number {
-  font-size: 75px;
-  color: #d6ae55;
+  font-size: 95px;
   font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
 }
+
+.player-info {
+  border-left: 2px solid var(--gold);
+  padding-left: 25px;
+}
+
 .player h3 {
-  font-size: 24px;
-  margin: 10px 0;
+  font-size: 25px;
+  margin-bottom: 12px;
 }
+
 .player p {
-  color: #aaa;
-  line-height: 1.8;
+  color: #bbb;
+  line-height: 1.9;
 }
+
 .tag {
   display: inline-block;
-  margin-top: 15px;
-  padding: 8px 18px;
-  border: 1px solid #d6ae55;
-  color: #d6ae55;
+  margin-top: 12px;
+  padding: 8px 20px;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
 }
+
 .join {
   text-align: center;
-  background: linear-gradient(140deg, #211b10, #080808);
+  background:
+    radial-gradient(ellipse at center,
+    rgba(0,190,220,.12),transparent 65%),
+    #080811;
 }
+
 .join p {
-  color: #aaa;
-  line-height: 1.7;
+  color: #ccc;
+  line-height: 1.9;
+  font-size: 17px;
 }
+
 footer {
-  padding: 25px;
+  padding: 30px 15px;
   text-align: center;
-  border-top: 1px solid #292929;
-  color: #777;
+  color: #888;
+  border-top: 1px solid var(--gold);
+  background: #050509;
   font-size: 13px;
+  letter-spacing: 1px;
 }
+
 footer span {
-  color: #d6ae55;
+  color: var(--gold);
+  font-weight: bold;
 }
+
 @media(max-width:600px) {
   header {
     flex-direction: column;
     gap: 18px;
   }
+
   nav a {
-    margin: 0 7px;
+    margin: 0 9px;
     font-size: 12px;
   }
+
+  .hero {
+    min-height: 570px;
+  }
+
+  .hero-subtitle {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
   section {
-    padding: 50px 20px;
+    padding: 60px 20px;
+  }
+
+  .player {
+    padding: 22px 15px;
+    gap: 15px;
+  }
+
+  .number {
+    font-size: 65px;
+  }
+
+  .player-info {
+    padding-left: 15px;
+  }
+
+  .player h3 {
+    font-size: 18px;
   }
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="logo">BLACKOUT XI</div>
+
   <nav>
     <a href="#about">Клуб</a>
     <a href="#squad">Состав</a>
@@ -179,53 +292,88 @@ footer span {
 </header>
 
 <div class="hero">
-  <img class="club-logo"
-src="photo_2026-12-26_16-25-50.jpg"
-alt="BLACKOUT XI">
+
+  <img
+    class="club-logo"
+    src="photo_2026-12-26_16-25-50.jpg"
+    alt="BLACKOUT XI">
+
   <h1>BLACKOUT XI</h1>
-  <p>ONE CLUB. ONE TEAM. ONE PURPOSE.</p>
-  <a href="#squad" class="button">НАША КОМАНДА</a>
+
+  <p class="hero-subtitle">
+    ONE CLUB. ONE TEAM. ONE PURPOSE.
+  </p>
+
+  <a href="#squad" class="button">
+    НАША КОМАНДА
+  </a>
+
 </div>
 
 <section id="about">
+
   <h2 class="section-title">О КЛУБЕ</h2>
+
   <p class="about">
-    BLACKOUT XI — футбольный клуб, созданный
-    для тех, кто ценит командную игру,
-    дисциплину и стремление к победе.
+    BLACKOUT XI — футбольный клуб,
+    созданный для тех, кто ценит
+    командную игру, дисциплину
+    и стремление к победе.
+
     Наша история только начинается.
   </p>
+
 </section>
 
 <section class="squad" id="squad">
+
   <h2 class="section-title">СОСТАВ КОМАНДЫ</h2>
+
   <div class="player">
+
     <div class="number">96</div>
-    <h3>NknkT0120</h3>
-    <p>
-      Позиция: ЦЗ<br>
-      Рейтинг: 70<br>
-      Роль: Капитан
-    </p>
-    <div class="tag">CAPTAIN</div>
+
+    <div class="player-info">
+
+      <h3>NknkT0120</h3>
+
+      <p>
+        Позиция: ЦЗ<br>
+        Рейтинг: 70<br>
+        Роль: Капитан
+      </p>
+
+      <div class="tag">★ CAPTAIN</div>
+
+    </div>
+
   </div>
+
 </section>
 
 <section class="join" id="join">
-  <h2 class="section-title">СТАНЬ ЧАСТЬЮ КОМАНДЫ</h2>
+
+  <h2 class="section-title">
+    СТАНЬ ЧАСТЬЮ КОМАНДЫ
+  </h2>
+
   <p>
     BLACKOUT XI открыт для новых игроков.<br>
     Вместе мы создаём историю клуба.
   </p>
+
   <a class="button"
      href="https://t.me/NknkT0120">
-     СВЯЗАТЬСЯ С КАПИТАНОМ
+    СВЯЗАТЬСЯ С КАПИТАНОМ
   </a>
+
 </section>
 
 <footer>
-  © 2026 <span>BLACKOUT XI</span> — OFFICIAL CLUB WEBSITE
+  © 2026 <span>BLACKOUT XI</span>
+  — OFFICIAL CLUB WEBSITE
 </footer>
 
 </body>
 </html>
+
